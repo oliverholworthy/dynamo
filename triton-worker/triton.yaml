@@ -1,0 +1,16 @@
+bls:
+  parameters:
+    query_prefix: "query: "
+    passage_prefix: "passage: "
+batch_tokenizer:
+  # TODO: sweep the batch tokenizer max batch size and look at the latency vs
+  # throughput tradeoff to select an ideal max batch size
+  max_batch_size: 1000
+model:
+  embedding_dim: 1024
+  # this max batch size is used for the ONNX runtime
+  # [64, 512] input size requires 4.5 GiB GPU Memory
+  # for TRT profiles, this max_batch_size is overridden by the shape of the inputs
+  # specified in the engine
+  max_batch_size: 64
+

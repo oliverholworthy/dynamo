@@ -1,0 +1,21 @@
+services:
+  triton-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    working_dir: /workspace
+    user: root
+    volumes:
+      - ./:/workspace
+      - ./models:/models
+      - ${XDG_CACHE_HOME}/huggingface:/root/.cache/huggingface
+    command: ["python3",  "nim.py"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+              device_ids: [ "0" ]
+  

@@ -1,0 +1,4 @@
+tensorrt==10.9.0.34
+cuda-python[all]==12.9.0
+uvloop==0.21.0
+ai-dynamo==0.3.2
